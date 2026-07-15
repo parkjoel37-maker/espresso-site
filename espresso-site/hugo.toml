@@ -1,0 +1,83 @@
+baseURL = "https://YOUR-USERNAME.github.io/espresso-site/"
+languageCode = "en-us"
+title = "Daily Grind Co."
+theme = "PaperMod"
+
+enableRobotsTXT = true
+
+[pagination]
+  pagerSize = 8
+buildDrafts = false
+buildFuture = false
+buildExpired = false
+
+[minify]
+  disableXML = true
+
+[params]
+  env = "production"
+  title = "Daily Grind Co."
+  description = "Honest gear reviews and buying guides for home espresso and coffee setups."
+  keywords = ["home espresso", "espresso machine reviews", "coffee gear", "budget espresso setup"]
+  author = "Joel"
+  DateFormat = "January 2, 2006"
+  defaultTheme = "auto"
+  ShowShareButtons = true
+  ShowReadingTime = true
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = false
+  ShowWordCount = false
+  ShowRssButtonInSectionTermList = true
+  UseHugoToc = true
+  disableSpecial1stPost = false
+  disableScrollToTop = false
+  comments = false
+  hidemeta = false
+  hideSummary = false
+  showtoc = false
+  tocopen = false
+
+  # site-wide affiliate disclosure banner text (pulled into footer partial)
+  disclosure = "As an Amazon Associate I earn from qualifying purchases."
+
+  [params.homeInfoParams]
+    Title = "Build Your Perfect Home Espresso Setup ☕"
+    Content = "Honest, tested recommendations for espresso machines, grinders, and accessories — for every budget, from first-timer to full-blown gear addict."
+
+  [[params.socialIcons]]
+    name = "rss"
+    url = "index.xml"
+
+[menu]
+  [[menu.main]]
+    identifier = "categories"
+    name = "Categories"
+    url = "/categories/"
+    weight = 10
+  [[menu.main]]
+    identifier = "budget-picks"
+    name = "Budget Picks"
+    url = "/tags/budget/"
+    weight = 20
+  [[menu.main]]
+    identifier = "blog"
+    name = "Blog"
+    url = "/posts/"
+    weight = 30
+  [[menu.main]]
+    identifier = "about"
+    name = "About"
+    url = "/about/"
+    weight = 40
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    noClasses = false
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"

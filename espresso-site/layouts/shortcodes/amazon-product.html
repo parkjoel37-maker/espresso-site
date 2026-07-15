@@ -1,0 +1,33 @@
+{{/*
+  Usage in a blog post (.md file):
+
+  {{< amazon-product
+    name="Breville Bambino Plus"
+    image="/images/products/bambino-plus.jpg"
+    price="$299"
+    rating="4.6"
+    description="Compact but hits full 9-bar pressure. Best pick if counter space is tight."
+    link="https://www.amazon.com/dp/YOUR-ASIN?tag=YOUR-AFFILIATE-TAG"
+  >}}
+
+  Swap YOUR-AFFILIATE-TAG for your actual Amazon Associates tracking ID.
+*/}}
+
+<div class="amz-product-card">
+  <div class="amz-product-image">
+    <img src="{{ .Get "image" }}" alt="{{ .Get "name" }}" loading="lazy">
+  </div>
+  <div class="amz-product-info">
+    <h3 class="amz-product-name">{{ .Get "name" }}</h3>
+    {{ with .Get "rating" }}
+    <div class="amz-product-rating">★★★★★ <span>{{ . }}/5</span></div>
+    {{ end }}
+    <p class="amz-product-desc">{{ .Get "description" }}</p>
+    <div class="amz-product-footer">
+      {{ with .Get "price" }}<span class="amz-product-price">{{ . }}</span>{{ end }}
+      <a href="{{ .Get "link" }}" class="amz-cta-button" target="_blank" rel="nofollow sponsored noopener">
+        View on Amazon →
+      </a>
+    </div>
+  </div>
+</div>
